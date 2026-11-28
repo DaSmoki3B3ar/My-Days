@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='my-days-static-1.0.3';
+const CACHE='my-days-static-1.0.4';
 const ROOT=new URL('./',self.location.href);
 const STATIC=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(STATIC.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting();}catch(e){await caches.delete(CACHE);throw e;}})()));
